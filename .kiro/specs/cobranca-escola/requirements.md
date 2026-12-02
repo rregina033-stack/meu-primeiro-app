@@ -10,7 +10,7 @@ App web para a assistente de cobrança da escola enviar, com um clique, mensagen
 
 ## Glossário
 
-- **Cobrança:** uma mensalidade de um aluno, identificada por aluno + vencimento. Cada aluno tem um único responsável e um único telefone.
+- **Cobrança:** uma mensalidade de um aluno, identificada por matrícula do aluno + vencimento. Cada aluno tem um único responsável e um único telefone.
 - **Usuária:** a Regina (dona da escola) ou a assistente de cobrança.
 - **Faixa:** grupo da cobrança conforme a data de hoje: *vence em breve* (1 a 3 dias antes), *vence hoje*, *atraso inicial* (1 a 14 dias) ou *atraso longo* (15 dias ou mais).
 - **Taxa de inadimplência do mês:** cobranças vencidas no mês e não pagas ÷ cobranças vencidas no mês.
@@ -35,10 +35,10 @@ App web para a assistente de cobrança da escola enviar, com um clique, mensagen
 **História:** Como assistente de cobrança, quero subir a planilha Excel de mensalidades, para não digitar os dados de novo.
 
 **Critérios de aceite**
-1. QUANDO a assistente enviar um arquivo `.xlsx` com as colunas nome do aluno, telefone, responsável, vencimento, dias de atraso, valor da parcela e método de pagamento, ENTÃO o sistema DEVE importar cada linha como uma cobrança e mostrar quantas foram importadas.
+1. QUANDO a assistente enviar um arquivo `.xlsx` com as colunas matrícula, nome do aluno, telefone, responsável, vencimento, dias de atraso, valor da parcela e método de pagamento, ENTÃO o sistema DEVE importar cada linha como uma cobrança e mostrar quantas foram importadas.
 2. QUANDO faltar alguma coluna obrigatória, ENTÃO o sistema DEVE recusar o arquivo e dizer quais colunas faltam.
-3. QUANDO uma linha tiver telefone, vencimento ou valor inválido ou vazio, ENTÃO o sistema DEVE importar as demais linhas e listar as linhas com problema e o motivo.
-4. QUANDO a planilha trouxer uma cobrança que já existe (mesmo aluno e mesmo vencimento), ENTÃO o sistema DEVE atualizar os dados da planilha sem apagar o status, as datas de contato e a data de pagamento já registrados.
+3. QUANDO uma linha tiver matrícula, telefone, vencimento ou valor inválido ou vazio, ENTÃO o sistema DEVE importar as demais linhas e listar as linhas com problema e o motivo.
+4. QUANDO a planilha trouxer uma cobrança que já existe (mesma matrícula e mesmo vencimento), ENTÃO o sistema DEVE atualizar os dados da planilha sem apagar o status, as datas de contato e a data de pagamento já registrados.
 5. O sistema DEVE calcular a faixa a partir do vencimento e da data de hoje, sem depender da coluna "dias de atraso".
 
 ### Requisito 3 · Lista de cobranças por faixa
@@ -116,4 +116,5 @@ App web para a assistente de cobrança da escola enviar, com um clique, mensagen
 1. **Vence em breve:** 1 a 3 dias antes do vencimento.
 2. **Pagamento:** a assistente marca *pago*; o sistema classifica sozinho em *pago em dia* ou *pago em atraso*.
 3. **Responsável:** um único responsável e um único telefone por aluno.
-4. **Início dos 90 dias:** data da primeira importação de planilha no app.
+4. **Identificação:** a planilha tem matrícula do aluno; ela identifica a cobrança junto com o vencimento.
+5. **Início dos 90 dias:** data da primeira importação de planilha no app.
